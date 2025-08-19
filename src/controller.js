@@ -35,7 +35,7 @@ async function deleteItem(req, res, next) {
 }
 
 // get item or all items
-async function getItems(req, res, next) {
+async function getItem(req, res, next) {
     try {
         const { id } = req.params;
         const item = await db.one('SELECT * FROM items WHERE id = $1', [id]);
@@ -45,9 +45,19 @@ async function getItems(req, res, next) {
     }
 }
 
+async function getItems(req, res, next) {
+    try {
+        const items = await db.any('SELECT * FROM items');
+        res.status(200).json(items);
+    } catch (error) {
+        next(error);
+    }
+}
+
 module.exports = {
     createItem,
     updateItem,
     deleteItem,
+    getItem,
     getItems
 };
